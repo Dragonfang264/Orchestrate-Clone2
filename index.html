@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>watsonX Orchestrate</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica",
+          "Arial", sans-serif;
+        background-color: #0a0a0f;
+        color: #ffffff;
+        min-height: 100vh;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+        height: 60px;
+        background-color: #0f0f14;
+        border-bottom: 1px solid #1a1a24;
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        color: white;
+      }
+
+      .logo-text {
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 14px;
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+
+      .nav-item:hover {
+        color: #ffffff;
+        background-color: #1a1a24;
+      }
+
+      .nav-item.active {
+        color: #ffffff;
+      }
+
+      .nav-icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+      }
+
+      .user-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: #1a1a24;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .user-icon:hover {
+        background-color: #252530;
+      }
+
+      .user-icon svg {
+        width: 20px;
+        height: 20px;
+        color: #9ca3af;
+      }
+
+      /* Main Content */
+      .main-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        margin-bottom: 6rem;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: linear-gradient(to right, #ffffff 0%, #e5e7eb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+        color: #9ca3af;
+        margin-bottom: 3rem;
+      }
+
+      /* Search Container */
+      .search-container {
+        max-width: 800px;
+        margin: 0 auto 1rem;
+      }
+
+      .search-bar {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(79, 70, 229, 0.15) 0%,
+          rgba(59, 130, 246, 0.15) 100%
+        );
+        border: 1px solid rgba(79, 70, 229, 0.3);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+      }
+
+      .search-bar:hover {
+        border-color: rgba(79, 70, 229, 0.5);
+        background: linear-gradient(
+          135deg,
+          rgba(79, 70, 229, 0.2) 0%,
+          rgba(59, 130, 246, 0.2) 100%
+        );
+      }
+
+      .search-icon {
+        width: 24px;
+        height: 24px;
+        color: #a78bfa;
+        flex-shrink: 0;
+      }
+
+      .search-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #d1d5db;
+        font-size: 1rem;
+      }
+
+      .search-input::placeholder {
+        color: #9ca3af;
+      }
+
+      .search-button {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: rgba(148, 163, 184, 0.2);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        flex-shrink: 0;
+      }
+
+      .search-button:hover {
+        background: rgba(148, 163, 184, 0.3);
+      }
+
+      .search-button svg {
+        width: 20px;
+        height: 20px;
+        color: #d1d5db;
+      }
+
+      .hero-caption {
+        font-size: 0.875rem;
+        color: #6b7280;
+        margin-top: 1rem;
+      }
+
+      /* Intelligence Feed */
+      .intelligence-feed {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .feed-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+      }
+
+      .feed-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .feed-subtitle {
+        font-size: 1rem;
+        color: #6b7280;
+      }
+
+      .live-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background-color: rgba(16, 185, 129, 0.1);
+        border-radius: 20px;
+        font-size: 0.875rem;
+        color: #10b981;
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #10b981;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* Feed Items */
+      .feed-items {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .feed-item {
+        display: flex;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        background-color: #0f0f14;
+        border: 1px solid #1a1a24;
+        border-radius: 12px;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .feed-item:hover {
+        background-color: #14141a;
+        border-color: #252530;
+        transform: translateY(-2px);
+      }
+
+      .feed-item-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .feed-item-icon.blue {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.2) 0%,
+          rgba(37, 99, 235, 0.2) 100%
+        );
+      }
+
+      .feed-item-icon.orange {
+        background: linear-gradient(
+          135deg,
+          rgba(251, 146, 60, 0.2) 0%,
+          rgba(249, 115, 22, 0.2) 100%
+        );
+      }
+
+      .feed-item-icon.purple {
+        background: linear-gradient(
+          135deg,
+          rgba(168, 85, 247, 0.2) 0%,
+          rgba(147, 51, 234, 0.2) 100%
+        );
+      }
+
+      .feed-item-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .feed-item-icon.blue svg {
+        color: #3b82f6;
+      }
+
+      .feed-item-icon.orange svg {
+        color: #fb923c;
+      }
+
+      .feed-item-icon.purple svg {
+        color: #a855f7;
+      }
+
+      .feed-item-content {
+        flex: 1;
+      }
+
+      .feed-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.5rem;
+      }
+
+      .feed-item-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .feed-item-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .feed-item-time {
+        font-size: 0.875rem;
+        color: #6b7280;
+        white-space: nowrap;
+      }
+
+      .chevron-icon {
+        width: 16px;
+        height: 16px;
+        color: #6b7280;
+        transition: transform 0.2s;
+      }
+
+      .feed-item:hover .chevron-icon {
+        transform: translateY(2px);
+      }
+
+      .feed-item-description {
+        font-size: 0.9375rem;
+        color: #9ca3af;
+        line-height: 1.5;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 0 1rem;
+        }
+
+        .nav-left {
+          gap: 1rem;
+        }
+
+        .nav-item span {
+          display: none;
+        }
+
+        .hero-title {
+          font-size: 2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1rem;
+        }
+
+        .main-content {
+          padding: 2rem 1rem;
+        }
+
+        .feed-item {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .feed-item-header {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="logo">
+          <div class="logo-icon">w</div>
+          <span class="logo-text">wxO</span>
+        </div>
+        <a href="#" class="nav-item active">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Home
+        </a>
+        <a href="#" class="nav-item">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+            ></path>
+          </svg>
+          Chat
+        </a>
+        <a href="#" class="nav-item">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Agents
+        </a>
+        <a href="#" class="nav-item">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M12 1v6m0 6v6m8.66-15.66l-4.24 4.24m-4.24 4.24l-4.24 4.24m15.66-4.24l-4.24-4.24m-4.24-4.24l-4.24-4.24"
+            ></path>
+          </svg>
+          Connections
+        </a>
+      </div>
+      <div class="nav-right">
+        <button class="user-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1 class="hero-title">Welcome to watsonX Orchestrate</h1>
+        <p class="hero-subtitle">
+          Observe, create, and use intelligent agents effortlessly
+        </p>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <div class="search-bar">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            <input
+              type="text"
+              placeholder="Create knowledge from support tickets."
+              class="search-input"
+            />
+            <button class="search-button">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="hero-caption">
+          Create agents, workflows and connections instantly
+        </p>
+      </section>
+
+      <!-- Live Intelligence Feed -->
+      <section class="intelligence-feed">
+        <div class="feed-header">
+          <div>
+            <h2 class="feed-title">Live Intelligence Feed</h2>
+            <p class="feed-subtitle">
+              Real-time insights from your AI ecosystem
+            </p>
+          </div>
+          <div class="live-indicator">
+            <span class="live-dot"></span>
+            Live
+          </div>
+        </div>
+
+        <!-- Feed Items -->
+        <div class="feed-items">
+          <!-- Feed Item 1 -->
+          <div class="feed-item">
+            <div class="feed-item-icon blue">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <div class="feed-item-content">
+              <div class="feed-item-header">
+                <h3 class="feed-item-title">
+                  Research Agent detected rising competitor activity
+                </h3>
+                <div class="feed-item-meta">
+                  <span class="feed-item-time">2 min ago</span>
+                  <svg
+                    class="chevron-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <p class="feed-item-description">
+                3 new competitors identified with similar product offerings
+              </p>
+            </div>
+          </div>
+
+          <!-- Feed Item 2 -->
+          <div class="feed-item">
+            <div class="feed-item-icon orange">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                ></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <div class="feed-item-content">
+              <div class="feed-item-header">
+                <h3 class="feed-item-title">
+                  Finance Agent flagged unusual spending
+                </h3>
+                <div class="feed-item-meta">
+                  <span class="feed-item-time">8 min ago</span>
+                  <svg
+                    class="chevron-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <p class="feed-item-description">
+                Cloud infrastructure costs up 23% this week
+              </p>
+            </div>
+          </div>
+
+          <!-- Feed Item 3 -->
+          <div class="feed-item">
+            <div class="feed-item-icon purple">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <div class="feed-item-content">
+              <div class="feed-item-header">
+                <h3 class="feed-item-title">
+                  UX Agent identified onboarding friction
+                </h3>
+                <div class="feed-item-meta">
+                  <span class="feed-item-time">15 min ago</span>
+                  <svg
+                    class="chevron-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <p class="feed-item-description">
+                67% of users drop off at payment step
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Wait for DOM to be fully loaded
+      document.addEventListener("DOMContentLoaded", function () {
+        // Search bar functionality
+        const searchInput = document.querySelector(".search-input");
+        const searchButton = document.querySelector(".search-button");
+
+        searchButton.addEventListener("click", function () {
+          const query = searchInput.value.trim();
+          if (query) {
+            console.log("Search query:", query);
+            animateSearchButton();
+          }
+        });
+
+        searchInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            const query = searchInput.value.trim();
+            if (query) {
+              console.log("Search query:", query);
+              animateSearchButton();
+            }
+          }
+        });
+
+        function animateSearchButton() {
+          searchButton.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            searchButton.style.transform = "scale(1)";
+          }, 150);
+        }
+
+        // Feed item click handlers
+        const feedItems = document.querySelectorAll(".feed-item");
+
+        feedItems.forEach((item) => {
+          item.addEventListener("click", function () {
+            const title = this.querySelector(".feed-item-title").textContent;
+            console.log("Feed item clicked:", title);
+
+            const chevron = this.querySelector(".chevron-icon");
+            const isExpanded = chevron.style.transform === "rotate(180deg)";
+
+            document.querySelectorAll(".chevron-icon").forEach((c) => {
+              c.style.transform = "rotate(0deg)";
+            });
+
+            if (!isExpanded) {
+              chevron.style.transform = "rotate(180deg)";
+            }
+          });
+
+          item.addEventListener("mouseenter", function () {
+            this.style.boxShadow = "0 4px 20px rgba(79, 70, 229, 0.15)";
+          });
+
+          item.addEventListener("mouseleave", function () {
+            this.style.boxShadow = "none";
+          });
+        });
+
+        // Navigation item active state
+        const navItems = document.querySelectorAll(".nav-item");
+
+        navItems.forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.preventDefault();
+            navItems.forEach((nav) => nav.classList.remove("active"));
+            this.classList.add("active");
+            console.log("Navigation:", this.textContent.trim());
+          });
+        });
+
+        // Search bar focus effects
+        searchInput.addEventListener("focus", function () {
+          this.parentElement.style.borderColor = "rgba(79, 70, 229, 0.6)";
+          this.parentElement.style.boxShadow =
+            "0 0 0 3px rgba(79, 70, 229, 0.1)";
+        });
+
+        searchInput.addEventListener("blur", function () {
+          this.parentElement.style.borderColor = "rgba(79, 70, 229, 0.3)";
+          this.parentElement.style.boxShadow = "none";
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener("keydown", function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+            e.preventDefault();
+            searchInput.focus();
+          }
+
+          if (e.key === "Escape") {
+            searchInput.blur();
+          }
+        });
+
+        // Loading animation for feed items
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry, index) => {
+              if (entry.isIntersecting) {
+                setTimeout(() => {
+                  entry.target.style.opacity = "1";
+                  entry.target.style.transform = "translateY(0)";
+                }, index * 100);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+          },
+        );
+
+        feedItems.forEach((item) => {
+          item.style.opacity = "0";
+          item.style.transform = "translateY(20px)";
+          item.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+          observer.observe(item);
+        });
+
+        console.log("watsonX Orchestrate initialized successfully!");
+      });
+    </script>
+  </body>
+</html>
